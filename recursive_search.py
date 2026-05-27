@@ -1,3 +1,12 @@
+
+
+while True:
+    try:
+        target = int(input("Please enter a number:"))
+        break
+    except ValueError:
+        print("That is not a number")
+
 # the function takes an array of numbers, the number to be searched from the array, the lowest possible number and the highest possible number as parameters then returns 
 def recursive_search(arr, target, left, right):
     if left > right:
@@ -14,4 +23,8 @@ def recursive_search(arr, target, left, right):
 
 
 numbers = [1,2,3,4,5,6,7,8,9]
-print("7. The number is: ", recursive_search(numbers, 6, 0, len(numbers)-1))
+
+if target > len(numbers):
+    print("7. Number not found")
+else:
+    print("7. Number found at index: ", recursive_search(numbers, target, 0, len(numbers)))
